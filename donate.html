@@ -104,6 +104,8 @@
 
     }
   </style>
+  <link rel="stylesheet" href="./newsletter.css" />
+  <script defer src="./newsletter.js"></script>
 </head>
 
 <body>
@@ -361,24 +363,6 @@
         </div>
       </div>
 
-      <!-- Subscribe column -->
-      <div class="md:flex flex-col hidden text-center items-center flex-1">
-        <div class="space-y-2">
-          <h3 class="text-2xl">Subscribe to our newsletter</h3>
-          <div class="text-md">
-            Get the latest news and updates delivered straight to your inbox.
-          </div>
-          <div class="text-center">
-            <input class="my-1 mr-2 p-2 rounded-md text-black" type="email" id="email" name="email"
-              placeholder="Enter your email address" />
-            <button class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-md" type="submit">
-              Subscribe
-            </button>
-          </div>
-        </div>
-      </div>
-      <!-- Subscribe column end -->
-
       <!-- Social icons  -->
       <div class="flex-1 flex flex-col items-center justify-center">
         <div class="text-2xl">Follow us on</div>
@@ -434,21 +418,20 @@
       <!-- Scroll to top -->
     </div>
 
-    <div class="pt-5 pb-8 flex flex-col text-center md:hidden mt-8 items-center flex-1">
-      <div class="space-y-2">
-        <h3 class="text-2xl text-center">Subscribe to our newsletter</h3>
-        <div class="text-md">
-          Get the latest news and updates delivered straight to your inbox.
+    <section class="newsletter" aria-labelledby="newsletter-heading">
+      <h3 id="newsletter-heading">Subscribe to our newsletter</h3>
+      <p>Get the latest news and updates delivered straight to your inbox.</p>
+      <p id="newsletter-note">Signup is currently unavailable. You can check an email address here without sending it.</p>
+      <form class="newsletter-form" aria-describedby="newsletter-note">
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter-controls">
+          <input id="newsletter-email" type="email" autocomplete="email" required />
+          <button type="submit" disabled>Check email</button>
         </div>
-        <div class="text-center">
-          <input class="my-1 mr-2 p-2 rounded-md" type="email" id="email" name="email"
-            placeholder="Enter your email address" style="color: black" />
-          <button class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-md" type="submit">
-            Subscribe
-          </button>
-        </div>
-      </div>
-    </div>
+        <p class="newsletter-status" role="status"></p>
+      </form>
+    </section>
+
     <div id="copyright">
       <p>
         Copyright &copy; <span id="date"></span> [PetMe] All Right Reserved.

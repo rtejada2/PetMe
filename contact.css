@@ -1,0 +1,77 @@
+#contact {
+  --contact-surface: #fff;
+  --contact-background: #f3f4f6;
+  --contact-header: #e2e8f0;
+  --contact-text: #111827;
+  --contact-placeholder: #4b5563;
+  --contact-border: #64748b;
+  --contact-error: #b91c1c;
+  --contact-focus: #92400e;
+  scroll-margin-top: 5rem;
+  background: var(--contact-background);
+  color: var(--contact-text);
+}
+
+body.dark-theme #contact {
+  --contact-surface: #1f2937;
+  --contact-background: #111827;
+  --contact-header: #334155;
+  --contact-text: #f8fafc;
+  --contact-placeholder: #d1d5db;
+  --contact-border: #94a3b8;
+  --contact-error: #fca5a5;
+  --contact-focus: #fbbf24;
+}
+
+#contact .contact-form,
+#contact :is(input, textarea) {
+  background: var(--contact-surface);
+  border-color: var(--contact-border);
+  color: var(--contact-text);
+}
+
+#contact .contact-header,
+#contact .contact-theme-toggle {
+  background: var(--contact-header);
+  color: var(--contact-text);
+}
+
+#contact .contact-header {
+  text-align: center;
+}
+
+#contact :is(input, textarea)::placeholder {
+  color: var(--contact-placeholder);
+  opacity: 1;
+}
+
+#contact .contact-error {
+  color: var(--contact-error);
+}
+
+#contact [aria-invalid="true"] {
+  border-color: var(--contact-error);
+}
+
+#contact .contact-submit {
+  background: #92400e;
+  color: #fff;
+}
+
+#contact .contact-submit:hover {
+  background: #78350f;
+}
+
+#contact :focus-visible {
+  outline: 3px solid var(--contact-focus);
+  outline-offset: 2px;
+}
+
+#contact .contact-moon,
+body.dark-theme #contact .contact-sun {
+  display: none;
+}
+
+body.dark-theme #contact .contact-moon {
+  display: block;
+}
