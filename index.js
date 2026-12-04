@@ -108,4 +108,69 @@ document.addEventListener("DOMContentLoaded", function () {
 // scroll to top function
 
 // Change to the stored current theme.
-changeToCurrTheme();
+document.addEventListener("DOMContentLoaded", function () {
+    changeToCurrTheme();
+});
+
+
+
+// This controls which pets are shown in the slider
+document.addEventListener("DOMContentLoaded", function () {
+    const cards = document.querySelectorAll(".pet-card-flex .main-card");
+    const previous = document.getElementById("prevPet");
+    const next = document.getElementById("nextPet");
+    const status = document.getElementById("petSliderStatus");
+
+    let currentPage = 0;
+
+    function cardsPerPage() {
+        return window.innerWidth <= 768 ? 1 : 2;
+    }
+
+    // Shows the pets for the current page
+    function showPets() {
+        const count = cardsPerPage();
+        const totalPages = Math.ceil(cards.length / count);
+
+        currentPage = Math.min(currentPage, totalPages - 1);
+
+        cards.forEach(function (card, index) {
+          if (index >= currentPage * count &&
+              index < (currentPage + 1) * count) {
+              card.style.removeProperty("display");
+         } else {
+              card.style.setProperty("display", "none", "important");
+            } 
+        });
+
+        document.querySelectorAll(".pet-card-flex .one-line-card").forEach(function (row) {
+            const visible = Array.from(row.querySelectorAll(".main-card"))
+                .some(card => card.style.display !== "none");
+
+          if (visible) {
+             row.style.removeProperty("display");
+        } else {
+             row.style.setProperty("display", "none", "important");
+        } 
+        });
+
+        status.textContent = (currentPage + 1) + " / " + totalPages;
+    }
+
+    // Moves to the next pets
+    next.addEventListener("click", function () {
+        currentPage = (currentPage + 1) % Math.ceil(cards.length / cardsPerPage());
+        showPets();
+    });
+
+    // Goes back to the previous pets
+    previous.addEventListener("click", function () {
+        const totalPages = Math.ceil(cards.length / cardsPerPage());
+        currentPage = (currentPage - 1 + totalPages) % totalPages;
+        showPets();
+    });
+
+    window.addEventListener("resize", showPets);
+
+    showPets();
+});

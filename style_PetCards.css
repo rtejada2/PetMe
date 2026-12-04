@@ -119,3 +119,40 @@
     }
     
 }
+
+/* this is for styling for the pet slider buttons */
+.pet-slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.pet-slider-controls button {
+    background-color: #8b4513;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.pet-slider-controls button:hover {
+    background-color: #673514;
+}
+
+#petSliderStatus {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/*this will hide the pets that are not on the current page */
+.pet-card-flex .main-card[style*="display: none"],
+.pet-card-flex .one-line-card[style*="display: none"] {
+    display: none !important;
+}
